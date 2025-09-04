@@ -1,3 +1,7 @@
+## 1.6.3
+
+* Fix minor issues
+
 ## 1.5.0
 
 * Add EaseXFileSaver and Shimmer Effect for Widgets.
