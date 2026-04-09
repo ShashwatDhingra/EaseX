@@ -1,7 +1,7 @@
 import 'package:shared_preferences/shared_preferences.dart';
 
 /// 📦 Simplified key-value storage using SharedPreferences.
-/// Usage: 
+/// Usage:
 /// - `EaseXStorage.setString('token', 'abc123')`
 /// - `final token = EaseXStorage.getString('token')`
 class EaseXStorage {

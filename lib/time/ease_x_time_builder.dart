@@ -54,11 +54,11 @@ class _EaseXTimeBuilderState extends State<EaseXTimeBuilder> {
 
   void _scheduleTimer() {
     _timer?.cancel();
-    
+
     final now = DateTime.now();
     final difference = now.difference(widget.date);
     Duration refreshDuration;
-    
+
     if (difference.inSeconds < 60) {
       refreshDuration = const Duration(seconds: 1);
     } else if (difference.inMinutes < 60) {

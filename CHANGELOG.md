@@ -1,31 +1,47 @@
+## 2.0.0 - Major Release 🚀
+
+* **Animation Extensions** - Beautiful widget animations (fade, slide, scale, bounce, shake)
+* **Color Utilities** - Advanced color manipulation and material palette generation
+* **Cache Utilities** - Smart caching with TTL support and file management
+* **Permission Utilities** - Seamless permission handling with user-friendly dialogs
+* **Enhanced Validation** - Credit card, URL, postal code, age, and username validators
+* New dependencies: permission_handler, path_provider
+
 ## 1.6.3
 
-* Fix minor issues
+* Minor bug fixes
 
 ## 1.5.0
 
-* Add EaseXFileSaver and Shimmer Effect for Widgets.
+* Add EaseXFileSaver for dynamic file saving
+* Add Shimmer effect for loading states
 
 ## 1.4.0
 
-* Add EaseXStorage and EaseXMedia.
+* Add EaseXStorage for key-value persistence
+* Add EaseXMedia for image/video picking
 
 ## 1.3.0
 
-* Add Sharing Utils.
+* Add EaseXShare for file and text sharing
+* Add WhatsApp integration
 
 ## 1.2.0
 
-* Add Alert Boxes.
+* Add animated alert dialogs
+* Add global loader with navigator key support
 
 ## 1.1.3
 
-* Minor Fix
+* Minor improvements
 
 ## 1.1.0
 
-* Added support for dark and light themes.
+* Add light and dark theme presets (EaseXTheme)
 
 ## 1.0.0
 
-* Initial release with core features.
+* Initial release
+* Core extensions: Navigation, UI, Text styling
+* Device utilities and validators
+* Toast notifications

@@ -1,7 +1,7 @@
 import 'dart:io';
+import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
-import 'package:file_picker/file_picker.dart';
 
 /// 📸📹📂 Media Picker Utility (Images, Videos, Files)
 /// Usage:
@@ -10,7 +10,6 @@ import 'package:file_picker/file_picker.dart';
 /// - Files: `EaseXMedia.pickFile()`
 class EaseXMedia {
   static final ImagePicker _imagePicker = ImagePicker();
-  static final FilePicker _filePicker = FilePicker.platform;
 
   /// --- IMAGE PICKER --- ///
   static Future<File?> pickImage({
@@ -53,7 +52,7 @@ class EaseXMedia {
     int? maxSizeInBytes, // e.g., 10 * 1024 * 1024 (10MB)
   }) async {
     try {
-      final result = await _filePicker.pickFiles(
+      final result = await FilePicker.pickFiles(
         type: FileType.custom,
         allowedExtensions: allowedExtensions,
         dialogTitle: dialogTitle,
@@ -78,7 +77,7 @@ class EaseXMedia {
     FileType fileType = FileType.image, // or FileType.any
   }) async {
     try {
-      final FilePickerResult? result = await _filePicker.pickFiles(
+      final FilePickerResult? result = await FilePicker.pickFiles(
         type: fileType,
         allowMultiple: true,
       );

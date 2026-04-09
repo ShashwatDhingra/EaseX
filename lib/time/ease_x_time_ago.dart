@@ -1,10 +1,9 @@
-
 class EaseXTimeAgo {
   /// Formats [date] into a relative time string
   static String format(DateTime date, {DateTime? clock, String? locale}) {
     final now = clock ?? DateTime.now();
     final elapsed = now.millisecondsSinceEpoch - date.millisecondsSinceEpoch;
-    
+
     final num seconds = elapsed / 1000;
     final num minutes = seconds / 60;
     final num hours = minutes / 60;
@@ -12,9 +11,8 @@ class EaseXTimeAgo {
     final num months = days / 30;
     final num years = days / 365;
 
-    final lookupMessages = locale != null 
-      ? _lookupMessages(locale) 
-      : EnMessages();
+    final lookupMessages =
+        locale != null ? _lookupMessages(locale) : EnMessages();
 
     if (seconds < 45) return lookupMessages.lessThanOneMinute(seconds.round());
     if (seconds < 90) return lookupMessages.aboutAMinute(minutes.round());
@@ -36,9 +34,8 @@ class EaseXTimeAgo {
 
   static final Map<String, TimeAgoMessages> _messages = {
     'en': EnMessages(),
-    'es' : EsMessages()
+    'es': EsMessages()
   };
-  
 
   static TimeAgoMessages _lookupMessages(String locale) {
     return _messages[locale] ?? EnMessages();
@@ -65,39 +62,71 @@ abstract class TimeAgoMessages {
 }
 
 class EnMessages implements TimeAgoMessages {
-  @override String prefixAgo() => '';
-  @override String prefixFromNow() => '';
-  @override String suffixAgo() => 'ago';
-  @override String suffixFromNow() => 'from now';
-  @override String lessThanOneMinute(int seconds) => 'just now';
-  @override String aboutAMinute(int minutes) => 'a minute ago';
-  @override String minutes(int minutes) => '$minutes minutes ago';
-  @override String aboutAnHour(int minutes) => 'about an hour ago';
-  @override String hours(int hours) => '$hours hours ago';
-  @override String aDay(int hours) => 'a day ago';
-  @override String days(int days) => '$days days ago';
-  @override String aboutAMonth(int days) => 'about a month ago';
-  @override String months(int months) => '$months months ago';
-  @override String aboutAYear(int year) => 'about a year ago';
-  @override String years(int years) => '$years years ago';
-  @override String wordSeparator() => ' ';
+  @override
+  String prefixAgo() => '';
+  @override
+  String prefixFromNow() => '';
+  @override
+  String suffixAgo() => 'ago';
+  @override
+  String suffixFromNow() => 'from now';
+  @override
+  String lessThanOneMinute(int seconds) => 'just now';
+  @override
+  String aboutAMinute(int minutes) => 'a minute ago';
+  @override
+  String minutes(int minutes) => '$minutes minutes ago';
+  @override
+  String aboutAnHour(int minutes) => 'about an hour ago';
+  @override
+  String hours(int hours) => '$hours hours ago';
+  @override
+  String aDay(int hours) => 'a day ago';
+  @override
+  String days(int days) => '$days days ago';
+  @override
+  String aboutAMonth(int days) => 'about a month ago';
+  @override
+  String months(int months) => '$months months ago';
+  @override
+  String aboutAYear(int year) => 'about a year ago';
+  @override
+  String years(int years) => '$years years ago';
+  @override
+  String wordSeparator() => ' ';
 }
 
 class EsMessages implements TimeAgoMessages {
-  @override String prefixAgo() => 'hace';
-  @override String prefixFromNow() => 'dentro de';
-  @override String suffixAgo() => '';
-  @override String suffixFromNow() => '';
-  @override String lessThanOneMinute(int seconds) => 'ahora mismo';
-  @override String aboutAMinute(int minutes) => 'un minuto';
-  @override String minutes(int minutes) => '$minutes minutos';
-  @override String aboutAnHour(int minutes) => 'una hora';
-  @override String hours(int hours) => '$hours horas';
-  @override String aDay(int hours) => 'un día';
-  @override String days(int days) => '$days días';
-  @override String aboutAMonth(int days) => 'un mes';
-  @override String months(int months) => '$months meses';
-  @override String aboutAYear(int year) => 'un año';
-  @override String years(int years) => '$years años';
-  @override String wordSeparator() => ' ';
+  @override
+  String prefixAgo() => 'hace';
+  @override
+  String prefixFromNow() => 'dentro de';
+  @override
+  String suffixAgo() => '';
+  @override
+  String suffixFromNow() => '';
+  @override
+  String lessThanOneMinute(int seconds) => 'ahora mismo';
+  @override
+  String aboutAMinute(int minutes) => 'un minuto';
+  @override
+  String minutes(int minutes) => '$minutes minutos';
+  @override
+  String aboutAnHour(int minutes) => 'una hora';
+  @override
+  String hours(int hours) => '$hours horas';
+  @override
+  String aDay(int hours) => 'un día';
+  @override
+  String days(int days) => '$days días';
+  @override
+  String aboutAMonth(int days) => 'un mes';
+  @override
+  String months(int months) => '$months meses';
+  @override
+  String aboutAYear(int year) => 'un año';
+  @override
+  String years(int years) => '$years años';
+  @override
+  String wordSeparator() => ' ';
 }

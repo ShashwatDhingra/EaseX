@@ -1,9 +1,6 @@
 extension EaseXList<T> on List<T> {
   /// Returns the element at [index] or null if the index is out of range.
   T? safeGet(int index) => (index >= 0 && index < length) ? this[index] : null;
-    
-
-
 
   /// Removes duplicate elements from the list.
   List<T> removeDuplicates() => toSet().toList();
@@ -18,16 +15,18 @@ extension EaseXList<T> on List<T> {
   }
 
   /// Sorts a list based on a given property.
-  List<T> sortBy<R extends Comparable<R>>(R Function(T item) selector, {bool ascending = true}) {
+  List<T> sortBy<R extends Comparable<R>>(R Function(T item) selector,
+      {bool ascending = true}) {
     List<T> sortedList = List<T>.from(this);
-    sortedList.sort((a, b) => ascending 
-        ? selector(a).compareTo(selector(b)) 
+    sortedList.sort((a, b) => ascending
+        ? selector(a).compareTo(selector(b))
         : selector(b).compareTo(selector(a)));
     return sortedList;
   }
 
   /// Converts a list into a map using a key selector.
-  Map<K, T> toMap<K>(K Function(T item) keySelector) => {for (var item in this) keySelector(item): item};
+  Map<K, T> toMap<K>(K Function(T item) keySelector) =>
+      {for (var item in this) keySelector(item): item};
 }
 
 // /// use case
@@ -51,13 +50,12 @@ extension EaseXList<T> on List<T> {
 //     {'name': 'Bob', 'age': 25},
 //     {'name': 'Charlie', 'age': 35}
 //   ];
-//   print(users.sortBy((user) => user['age'] as int)); 
+//   print(users.sortBy((user) => user['age'] as int));
 //   // Output: [{'name': 'Bob', 'age': 25}, {'name': 'Alice', 'age': 30}, {'name': 'Charlie', 'age': 35}]
 
 //   // Convert to Map
 //   print(users.toMap((user) => user['name'] as String));
 //   // Output: {'Alice': {'name': 'Alice', 'age': 30}, 'Bob': {'name': 'Bob', 'age': 25}, 'Charlie': {'name': 'Charlie', 'age': 35}}
-
 
 /// num extension
 extension EaseXDuration on num {
