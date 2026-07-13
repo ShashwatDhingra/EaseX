@@ -1,3 +1,7 @@
+## 2.0.1 - Patch Release 🐛
+
+* Update dependencies
+
 ## 2.0.0 - Major Release 🚀
 
 * **Animation Extensions** - Beautiful widget animations (fade, slide, scale, bounce, shake)
