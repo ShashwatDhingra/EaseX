@@ -11,8 +11,9 @@ class EaseXTimeAgo {
     final num months = days / 30;
     final num years = days / 365;
 
-    final lookupMessages =
-        locale != null ? _lookupMessages(locale) : EnMessages();
+    final lookupMessages = locale != null
+        ? _lookupMessages(locale)
+        : EnMessages();
 
     if (seconds < 45) return lookupMessages.lessThanOneMinute(seconds.round());
     if (seconds < 90) return lookupMessages.aboutAMinute(minutes.round());
@@ -34,7 +35,7 @@ class EaseXTimeAgo {
 
   static final Map<String, TimeAgoMessages> _messages = {
     'en': EnMessages(),
-    'es': EsMessages()
+    'es': EsMessages(),
   };
 
   static TimeAgoMessages _lookupMessages(String locale) {

@@ -1,9 +1,7 @@
 import 'dart:io';
 
 import 'package:ease_x/ease_x.dart';
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/widgets.dart';
 
 import 'package:image_picker/image_picker.dart';
 
@@ -104,182 +102,192 @@ class _ExampleHomeScreenState extends State<ExampleHomeScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-        appBar:
-            AppBar(title: const Text('EaseX Example')), // App bar with title
-        body: Form(
-          key: formKey,
-          child: SingleChildScrollView(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.center,
-              children: [
-                // Display device and network information using EaseXDevice utilities
-                Text('Screen Width: ${EaseXDevice.getScreenWidth(context)}')
-                    .bold()
-                    .size(20),
-                Text('Keyboard Visible: ${EaseXDevice.isKeyboardVisible(context)}')
-                    .bold()
-                    .size(20),
-                Text('Device: ${EaseXDevice.isAndroid ? "Android" : EaseXDevice.isIOS ? "iOS" : "Unknown"}')
-                    .bold()
-                    .size(20),
-                Text(
-                  'Internet: $internetStatus',
-                  style: TextStyle(
-                      color: internetStatus == "Connected"
-                          ? Colors.green
-                          : Colors.red),
-                )..bold().size(20),
-
-                // EaseXBox Example - Adds vertical spacing of 20 pixels
-                20.vBox,
-
-                // EaseX Navigation Example
-                ElevatedButton(
-                  onPressed: () => context
-                      .push(const SecondScreen()), // Navigates to SecondScreen
-                  child: const Text("Go to Second Screen"),
+      appBar: AppBar(title: const Text('EaseX Example')), // App bar with title
+      body: Form(
+        key: formKey,
+        child: SingleChildScrollView(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.center,
+            children: [
+              // Display device and network information using EaseXDevice utilities
+              Text(
+                'Screen Width: ${EaseXDevice.getScreenWidth(context)}',
+              ).bold().size(20),
+              Text(
+                'Keyboard Visible: ${EaseXDevice.isKeyboardVisible(context)}',
+              ).bold().size(20),
+              Text(
+                'Device: ${EaseXDevice.isAndroid
+                    ? "Android"
+                    : EaseXDevice.isIOS
+                    ? "iOS"
+                    : "Unknown"}',
+              ).bold().size(20),
+              Text(
+                'Internet: $internetStatus',
+                style: TextStyle(
+                  color: internetStatus == "Connected"
+                      ? Colors.green
+                      : Colors.red,
                 ),
+              )..bold().size(20),
 
-                // EaseXWidgetExtensions Examples
+              // EaseXBox Example - Adds vertical spacing of 20 pixels
+              20.vBox,
 
-                // Hide keyboard when button is tapped
-                ElevatedButton(
-                  onPressed: () => EaseXDevice.hideKeyboard(context),
-                  child: const Text("Hide Keyboard"),
-                )
-                    .pad(all: Sizes.md)
-                    .centered(), // Adds padding and centers the button
+              // EaseX Navigation Example
+              ElevatedButton(
+                onPressed: () => context.push(
+                  const SecondScreen(),
+                ), // Navigates to SecondScreen
+                child: const Text("Go to Second Screen"),
+              ),
 
-                // Show toast message on button tap
-                ElevatedButton(
-                  onPressed: () => "Hello from EaseXToast".showBlackToast(),
-                  child: const Text("Show Toast"),
-                ),
+              // EaseXWidgetExtensions Examples
 
-                18.vBox,
+              // Hide keyboard when button is tapped
+              ElevatedButton(
+                    onPressed: () => EaseXDevice.hideKeyboard(context),
+                    child: const Text("Hide Keyboard"),
+                  )
+                  .pad(all: Sizes.md)
+                  .centered(), // Adds padding and centers the button
+              // Show toast message on button tap
+              ElevatedButton(
+                onPressed: () => "Hello from EaseXToast".showBlackToast(),
+                child: const Text("Show Toast"),
+              ),
 
-                // Rotating a widget
-                const Text("Rotated Text").rotate(50),
+              18.vBox,
 
-                18.vBox,
+              // Rotating a widget
+              const Text("Rotated Text").rotate(50),
 
-                // EaseXTextStyle Example
-                const Text("Styled Text")
-                    .bold()
-                    .colored(Colors.deepPurple.shade300)
-                    .italic()
-                    .underlined(),
-                // .bold()
-                // .italic(), // Applying predefined H1 text style
+              18.vBox,
 
-                // EaseXDuration Example
-                const Text("Delay: 2 Second [Click Me]").onTap(() async {
+              // EaseXTextStyle Example
+              const Text("Styled Text")
+                  .bold()
+                  .colored(Colors.deepPurple.shade300)
+                  .italic()
+                  .underlined(),
+              // .bold()
+              // .italic(), // Applying predefined H1 text style
+
+              // EaseXDuration Example
+              const Text("Delay: 2 Second [Click Me]").onTap(() async {
+                await 2.seconds.delay;
+                "Showing Toast after delay".showSuccessToast();
+              }), // Displaying short duration in milliseconds
+              // EaseXValidator Example for email validation
+              Row(
+                children: [
+                  TextFormField(
+                    controller: _emailController,
+                    decoration: const InputDecoration(labelText: "Email"),
+                    validator:
+                        EaseXValidator.validateEmail, // Validates email input
+                  ).expanded(
+                    flex: 3,
+                  ), // Use .expanded() on any Widget | Shortcut for wrapping with Expanded()
+                  ElevatedButton(
+                    onPressed: () {
+                      formKey.currentState!.validate();
+                    },
+                    child: const Text('Validate'),
+                  ).expanded(flex: 2),
+                ],
+              ),
+
+              12.vBox,
+
+              // EaseXLoader Example - Show and hide loader
+              ElevatedButton(
+                onPressed: () async {
+                  _toggleLoader();
                   await 2.seconds.delay;
-                  "Showing Toast after delay".showSuccessToast();
-                }), // Displaying short duration in milliseconds
+                  _toggleLoader();
+                },
+                child: const Text("Show Loader"),
+              ),
 
-                // EaseXValidator Example for email validation
-                Row(
-                  children: [
-                    TextFormField(
-                      controller: _emailController,
-                      decoration: const InputDecoration(labelText: "Email"),
-                      validator:
-                          EaseXValidator.validateEmail, // Validates email input
-                    ).expanded(
-                        flex:
-                            3), // Use .expanded() on any Widget | Shortcut for wrapping with Expanded()
-                    ElevatedButton(
-                            onPressed: () {
-                              formKey.currentState!.validate();
-                            },
-                            child: const Text('Validate'))
-                        .expanded(flex: 2)
-                  ],
-                ),
+              12.vBox,
 
-                12.vBox,
+              // EaseXWidgetExtensions: showIf Example
+              ElevatedButton(
+                onPressed: () {
+                  setState(() {
+                    showExtraContent = !showExtraContent;
+                  });
+                },
+                child: const Text("Toggle Extra Content"),
+              ),
 
-                // EaseXLoader Example - Show and hide loader
-                ElevatedButton(
-                  onPressed: () async {
-                    _toggleLoader();
-                    await 2.seconds.delay;
-                    _toggleLoader();
-                  },
-                  child: const Text("Show Loader"),
-                ),
+              ElevatedButton(
+                onPressed: () async {
+                  EaseXLoader.showSuccessAlert(
+                    title: 'Thanks from EaseX',
+                    message: 'Hope you Liked it.',
+                  );
+                  await 3.seconds.delay;
+                  EaseXLoader.dismissAlert();
+                },
+                child: const Text('Show Alert'),
+              ),
 
-                12.vBox,
+              12.vBox,
 
-                // EaseXWidgetExtensions: showIf Example
-                ElevatedButton(
-                  onPressed: () {
-                    setState(() {
-                      showExtraContent = !showExtraContent;
-                    });
-                  },
-                  child: const Text("Toggle Extra Content"),
-                ),
-
-                ElevatedButton(
-                  onPressed: () async {
-                    EaseXLoader.showSuccessAlert(
-                        title: 'Thanks from EaseX',
-                        message: 'Hope you Liked it.');
-                    await 3.seconds.delay;
-                    EaseXLoader.dismissAlert();
-                  },
-                  child: const Text('Show Alert'),
-                ),
-
-                12.vBox,
-
-                // Show extra content only if showExtraContent is true
-                const Text(
-                        "There is so much more to explore! Check out the package code for a deep dive into all available features.")
-                    .bold()
-                    .showIf(
-                        showExtraContent), // showIf will conditionally display the widget
-
-                // Sharing Utils Examples
-                const Text('Sharing is Caring ;)'),
-                8.vBox,
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    ElevatedButton(
-                      onPressed: () {
-                        EaseXShare.shareText(
-                            "Hello, check out this amazing app!");
-                      },
-                      child: const Text("Share Text"),
-                    ),
-                    // Share Single image
-                    ElevatedButton(
-                      onPressed: () async {
-                        final ImagePicker picker = ImagePicker();
-                        final image =
-                            await picker.pickImage(source: ImageSource.gallery);
-                        if (image != null) {
-                          File imageFile = File(image.path);
-                          EaseXShare.shareSingleImage(imageFile,
-                              text: "Single image sharing");
-                        }
-                      },
-                      child: const Text("Share Image"),
-                    ),
-                    // Share Multiple image
-                  ],
-                ),
-                Row(mainAxisAlignment: MainAxisAlignment.center, children: [
+              // Show extra content only if showExtraContent is true
+              const Text(
+                "There is so much more to explore! Check out the package code for a deep dive into all available features.",
+              ).bold().showIf(
+                showExtraContent,
+              ), // showIf will conditionally display the widget
+              // Sharing Utils Examples
+              const Text('Sharing is Caring ;)'),
+              8.vBox,
+              Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  ElevatedButton(
+                    onPressed: () {
+                      EaseXShare.shareText(
+                        "Hello, check out this amazing app!",
+                      );
+                    },
+                    child: const Text("Share Text"),
+                  ),
+                  // Share Single image
+                  ElevatedButton(
+                    onPressed: () async {
+                      final ImagePicker picker = ImagePicker();
+                      final image = await picker.pickImage(
+                        source: ImageSource.gallery,
+                      );
+                      if (image != null) {
+                        File imageFile = File(image.path);
+                        EaseXShare.shareSingleImage(
+                          imageFile,
+                          text: "Single image sharing",
+                        );
+                      }
+                    },
+                    child: const Text("Share Image"),
+                  ),
+                  // Share Multiple image
+                ],
+              ),
+              Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
                   ElevatedButton(
                     onPressed: () async {
                       final ImagePicker picker = ImagePicker();
                       final image = await picker.pickMultiImage();
                       if (image.isNotEmpty) {
-                        final images =
-                            image.map((file) => File(file.path)).toList();
+                        final images = image
+                            .map((file) => File(file.path))
+                            .toList();
                         EaseXShare.shareMultipleImages(images, text: "Hello");
                       }
                     },
@@ -288,18 +296,25 @@ class _ExampleHomeScreenState extends State<ExampleHomeScreen> {
                   // Open WhatsApp chat with specific number.
                   ElevatedButton(
                     onPressed: () async {
-                      EaseXShare.openWhatsAppChat('+91', '8920119443',
-                          message: "Flutter Developer.");
+                      EaseXShare.openWhatsAppChat(
+                        '+91',
+                        '8920119443',
+                        message: "Flutter Developer.",
+                      );
                     },
                     child: const Text("Open Whatsapp"),
-                  )
-                ]),
-                Row(mainAxisAlignment: MainAxisAlignment.center, children: [
+                  ),
+                ],
+              ),
+              Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
                   ElevatedButton(
                     onPressed: () async {
                       final ImagePicker picker = ImagePicker();
-                      final video =
-                          await picker.pickVideo(source: ImageSource.gallery);
+                      final video = await picker.pickVideo(
+                        source: ImageSource.gallery,
+                      );
                       if (video != null) {
                         final videoFile = File(video.path);
                         EaseXShare.shareVideo(videoFile);
@@ -318,162 +333,171 @@ class _ExampleHomeScreenState extends State<ExampleHomeScreen> {
                       }
                     },
                     child: const Text("Share File"),
-                  )
-                ]),
-                // ========================
-                // 🗄️ Storage Demo Section
-                // ========================
-                const Divider(),
-                const Text('Storage Demo',
-                    style:
-                        TextStyle(fontSize: 20, fontWeight: FontWeight.bold)),
-                16.vBox,
+                  ),
+                ],
+              ),
+              // ========================
+              // 🗄️ Storage Demo Section
+              // ========================
+              const Divider(),
+              const Text(
+                'Storage Demo',
+                style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
+              ),
+              16.vBox,
 
-                // Key-Value Input
-                Row(
-                  children: [
-                    Expanded(
-                      child: TextFormField(
-                        controller: _storageKeyController,
-                        decoration:
-                            const InputDecoration(labelText: 'Storage Key'),
+              // Key-Value Input
+              Row(
+                children: [
+                  Expanded(
+                    child: TextFormField(
+                      controller: _storageKeyController,
+                      decoration: const InputDecoration(
+                        labelText: 'Storage Key',
                       ),
                     ),
-                    8.hBox,
-                    Expanded(
-                      child: TextFormField(
-                        controller: _storageValueController,
-                        decoration: const InputDecoration(labelText: 'Value'),
-                      ),
+                  ),
+                  8.hBox,
+                  Expanded(
+                    child: TextFormField(
+                      controller: _storageValueController,
+                      decoration: const InputDecoration(labelText: 'Value'),
                     ),
-                  ],
-                ),
-                12.vBox,
+                  ),
+                ],
+              ),
+              12.vBox,
 
-                // Action Buttons
-                Row(
-                  children: [
-                    ElevatedButton(
-                      onPressed: _saveToStorage,
-                      child: const Text('Save'),
-                    ).expanded(),
-                    8.hBox,
-                    ElevatedButton(
-                      onPressed: _clearStorage,
-                      child: const Text('Clear'),
-                    ).expanded(),
-                  ],
-                ),
-                12.vBox,
+              // Action Buttons
+              Row(
+                children: [
+                  ElevatedButton(
+                    onPressed: _saveToStorage,
+                    child: const Text('Save'),
+                  ).expanded(),
+                  8.hBox,
+                  ElevatedButton(
+                    onPressed: _clearStorage,
+                    child: const Text('Clear'),
+                  ).expanded(),
+                ],
+              ),
+              12.vBox,
 
-                // Display Stored Value
-                Text(
-                  _storedValue != null
-                      ? 'Stored Value: $_storedValue'
-                      : 'No value stored',
-                  style: const TextStyle(fontSize: 16),
-                ),
+              // Display Stored Value
+              Text(
+                _storedValue != null
+                    ? 'Stored Value: $_storedValue'
+                    : 'No value stored',
+                style: const TextStyle(fontSize: 16),
+              ),
 
-                // ========================
-                // 🖼️ Media Picker Section
-                // ========================
-                const Divider(),
-                const Text('Media Picking',
-                    style:
-                        TextStyle(fontSize: 20, fontWeight: FontWeight.bold)),
-                16.vBox,
+              // ========================
+              // 🖼️ Media Picker Section
+              // ========================
+              const Divider(),
+              const Text(
+                'Media Picking',
+                style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
+              ),
+              16.vBox,
 
-                // Image Picker
-                Row(
-                  children: [
-                    ElevatedButton(
-                      onPressed: () async {
-                        final image = await EaseXMedia.pickImage();
-                        setState(() => _pickedImage = image);
-                      },
-                      child: const Text('Pick Image'),
-                    ).expanded(),
-                    if (_pickedImage != null)
-                      Image.file(_pickedImage!, width: 60, height: 60)
-                          .pad(left: 8),
-                  ],
-                ),
-                8.vBox,
-
-                // Video Picker
-                Row(
-                  children: [
-                    ElevatedButton(
-                      onPressed: () async {
-                        final video = await EaseXMedia.pickVideo();
-                        setState(() => _pickedVideo = video);
-                      },
-                      child: const Text('Pick Video'),
-                    ).expanded(),
-                    if (_pickedVideo != null)
-                      const Icon(Icons.videocam, size: 30).pad(left: 8),
-                  ],
-                ),
-                8.vBox,
-
-                // File Picker
-                Row(
-                  children: [
-                    ElevatedButton(
-                      onPressed: () async {
-                        final file = await EaseXMedia.pickFile(
-                          allowedExtensions: ['pdf', 'docx'],
-                          maxSizeInBytes: 5 * 1024 * 1024,
-                        );
-                        setState(() => _pickedFile = file);
-                      },
-                      child: const Text('Pick File'),
-                    ).expanded(),
-                    if (_pickedFile != null)
-                      const Icon(Icons.insert_drive_file, size: 30)
-                          .pad(left: 8),
-                  ],
-                ),
-                8.vBox,
-
-                // Multiple Files
-                ElevatedButton(
-                  onPressed: () async {
-                    final files = await EaseXMedia.pickMultipleFiles();
-                    setState(() => _pickedMultipleFiles = files);
-                  },
-                  child: const Text('Pick Multiple Files'),
-                ),
-                if (_pickedMultipleFiles != null)
-                  Text('Selected: ${_pickedMultipleFiles!.length} files')
-                      .pad(top: 8),
-
-                // ==============
-                // 🖼️ File Saver
-                // ===============
-                ElevatedButton(
+              // Image Picker
+              Row(
+                children: [
+                  ElevatedButton(
                     onPressed: () async {
-                      await EaseXFileSaver.saveFile(
-                        fileName: 'note',
-                        type: FileType.text,
-                        content:
-                            'EaseX is an Utility package for helping Flutter Developers.',
-                      );
+                      final image = await EaseXMedia.pickImage();
+                      setState(() => _pickedImage = image);
                     },
-                    child: const Text("Save File")),
+                    child: const Text('Pick Image'),
+                  ).expanded(),
+                  if (_pickedImage != null)
+                    Image.file(
+                      _pickedImage!,
+                      width: 60,
+                      height: 60,
+                    ).pad(left: 8),
+                ],
+              ),
+              8.vBox,
 
-                /// Shimmer Effect
-                Container(
-                  width: 200,
-                  height: 120,
-                  decoration:
-                      BoxDecoration(borderRadius: BorderRadius.circular(12.0)),
-                ).shimmer().pad(all: 12.0)
-              ],
-            ).pad(all: 24),
-          ),
-        ) // Ease Padding to any Widget,
-        );
+              // Video Picker
+              Row(
+                children: [
+                  ElevatedButton(
+                    onPressed: () async {
+                      final video = await EaseXMedia.pickVideo();
+                      setState(() => _pickedVideo = video);
+                    },
+                    child: const Text('Pick Video'),
+                  ).expanded(),
+                  if (_pickedVideo != null)
+                    const Icon(Icons.videocam, size: 30).pad(left: 8),
+                ],
+              ),
+              8.vBox,
+
+              // File Picker
+              Row(
+                children: [
+                  ElevatedButton(
+                    onPressed: () async {
+                      final file = await EaseXMedia.pickFile(
+                        allowedExtensions: ['pdf', 'docx'],
+                        maxSizeInBytes: 5 * 1024 * 1024,
+                      );
+                      setState(() => _pickedFile = file);
+                    },
+                    child: const Text('Pick File'),
+                  ).expanded(),
+                  if (_pickedFile != null)
+                    const Icon(Icons.insert_drive_file, size: 30).pad(left: 8),
+                ],
+              ),
+              8.vBox,
+
+              // Multiple Files
+              ElevatedButton(
+                onPressed: () async {
+                  final files = await EaseXMedia.pickMultipleFiles();
+                  setState(() => _pickedMultipleFiles = files);
+                },
+                child: const Text('Pick Multiple Files'),
+              ),
+              if (_pickedMultipleFiles != null)
+                Text(
+                  'Selected: ${_pickedMultipleFiles!.length} files',
+                ).pad(top: 8),
+
+              // ==============
+              // 🖼️ File Saver
+              // ===============
+              ElevatedButton(
+                onPressed: () async {
+                  await EaseXFileSaver.saveFile(
+                    fileName: 'note',
+                    type: FileType.text,
+                    content:
+                        'EaseX is an Utility package for helping Flutter Developers.',
+                  );
+                },
+                child: const Text("Save File"),
+              ),
+
+              /// Shimmer Effect
+              Container(
+                width: 200,
+                height: 120,
+                decoration: BoxDecoration(
+                  borderRadius: BorderRadius.circular(12.0),
+                ),
+              ).shimmer().pad(all: 12.0),
+            ],
+          ).pad(all: 24),
+        ),
+      ), // Ease Padding to any Widget,
+    );
   }
 }
 
@@ -486,10 +510,12 @@ class SecondScreen extends StatelessWidget {
     return Scaffold(
       appBar: AppBar(title: const Text("Second Screen")), // App bar with title
       body: Center(
-          child: ElevatedButton(
-        onPressed: () => context.pop(), // Navigates back to the previous screen
-        child: const Text("Go Back"),
-      )),
+        child: ElevatedButton(
+          onPressed: () =>
+              context.pop(), // Navigates back to the previous screen
+          child: const Text("Go Back"),
+        ),
+      ),
     );
   }
 }

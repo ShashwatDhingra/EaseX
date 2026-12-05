@@ -16,8 +16,11 @@ class EaseXCache {
   }
 
   /// Cache data with optional TTL (Time To Live)
-  static Future<void> cacheData(String key, dynamic data,
-      {Duration? ttl}) async {
+  static Future<void> cacheData(
+    String key,
+    dynamic data, {
+    Duration? ttl,
+  }) async {
     _ensureInitialized();
 
     final cacheItem = {
@@ -199,8 +202,11 @@ class EaseXCache {
   }
 
   /// Cache list of items
-  static Future<void> cacheList<T>(String key, List<T> items,
-      {Duration? ttl}) async {
+  static Future<void> cacheList<T>(
+    String key,
+    List<T> items, {
+    Duration? ttl,
+  }) async {
     await cacheData(key, items, ttl: ttl);
   }
 
@@ -218,8 +224,11 @@ class EaseXCache {
   }
 
   /// Cache map data
-  static Future<void> cacheMap(String key, Map<String, dynamic> data,
-      {Duration? ttl}) async {
+  static Future<void> cacheMap(
+    String key,
+    Map<String, dynamic> data, {
+    Duration? ttl,
+  }) async {
     await cacheData(key, data, ttl: ttl);
   }
 
@@ -276,7 +285,8 @@ class EaseXCache {
   static void _ensureInitialized() {
     if (_prefs == null) {
       throw Exception(
-          'EaseXCache not initialized. Call EaseXCache.init() first.');
+        'EaseXCache not initialized. Call EaseXCache.init() first.',
+      );
     }
   }
 
@@ -284,8 +294,9 @@ class EaseXCache {
   static String _formatBytes(int bytes) {
     if (bytes < 1024) return '$bytes B';
     if (bytes < 1024 * 1024) return '${(bytes / 1024).toStringAsFixed(1)} KB';
-    if (bytes < 1024 * 1024 * 1024)
+    if (bytes < 1024 * 1024 * 1024) {
       return '${(bytes / (1024 * 1024)).toStringAsFixed(1)} MB';
+    }
     return '${(bytes / (1024 * 1024 * 1024)).toStringAsFixed(1)} GB';
   }
 

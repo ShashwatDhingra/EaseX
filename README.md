@@ -158,6 +158,12 @@ flutter pub add ease_x
 import 'package:ease_x/ease_x.dart';
 ```  
 
+### ⚙️ Requirements  
+- **Flutter**: `>=3.44.0`  
+- **Dart**: `>=3.12.0`  
+
+> **iOS / Swift Package Manager (SPM):** No action needed. EaseX is a pure Dart package — Flutter automatically resolves Swift Package Manager (or CocoaPods) for the plugins it depends on. Just run `flutter pub get` and build as usual.
+
 ---
 
 ## 🔧 Setup Instructions (Important!)

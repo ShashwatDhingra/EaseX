@@ -10,14 +10,14 @@ class EaseXColors {
       hex = hex * 2;
     }
     if (hex.length == 6) {
-      hex = 'FF' + hex;
+      hex = 'FF$hex';
     }
     return Color(int.parse(hex, radix: 16));
   }
 
   /// Convert Color to hex string
   static String toHex(Color color, {bool includeAlpha = false}) {
-    String hex = color.value.toRadixString(16).padLeft(8, '0');
+    String hex = color.toARGB32().toRadixString(16).padLeft(8, '0');
     if (!includeAlpha) {
       hex = hex.substring(2);
     }
@@ -70,14 +70,15 @@ class EaseXColors {
     final hsl = HSLColor.fromColor(color);
     return hsl
         .withLightness(
-            (hsl.lightness + (1 - hsl.lightness) * percent).clamp(0.0, 1.0))
+          (hsl.lightness + (1 - hsl.lightness) * percent).clamp(0.0, 1.0),
+        )
         .toColor();
   }
 
   /// Adjust color opacity
   static Color withOpacity(Color color, double opacity) {
     assert(opacity >= 0 && opacity <= 1);
-    return color.withOpacity(opacity);
+    return color.withValues(alpha: opacity);
   }
 
   /// Get complementary color
@@ -89,8 +90,9 @@ class EaseXColors {
   /// Get analogous color (adjacent on color wheel)
   static Color analogous(Color color, {bool clockwise = true}) {
     final hsl = HSLColor.fromColor(color);
-    final newHue =
-        clockwise ? (hsl.hue + 30) % 360 : (hsl.hue - 30 + 360) % 360;
+    final newHue = clockwise
+        ? (hsl.hue + 30) % 360
+        : (hsl.hue - 30 + 360) % 360;
     return hsl.withHue(newHue).toColor();
   }
 
@@ -133,11 +135,7 @@ class EaseXColors {
     List<double>? stops,
   }) {
     return LinearGradient(
-      colors: [
-        lighten(color, 0.2),
-        color,
-        darken(color, 0.2),
-      ],
+      colors: [lighten(color, 0.2), color, darken(color, 0.2)],
       begin: begin,
       end: end,
       stops: stops ?? [0.0, 0.5, 1.0],

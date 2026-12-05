@@ -30,12 +30,13 @@ extension EaseXToast on String {
       toastLength: toastLength,
       gravity: gravity,
       backgroundColor: backgroundColor ?? _toastDynamicColor,
-      textColor: textColor ??
+      textColor:
+          textColor ??
           (backgroundColor != null
               ? (backgroundColor == Colors.white ? Colors.black : Colors.white)
               : (_toastDynamicColor == Colors.white
-                  ? Colors.black
-                  : Colors.white)),
+                    ? Colors.black
+                    : Colors.white)),
     );
   }
 
@@ -104,35 +105,27 @@ extension EaseXWidgetExtensions on Widget {
 
   /// Wrap with InkWell for quick tap detection
   Widget onTap(VoidCallback onTap, {BorderRadius? borderRadius}) {
-    return InkWell(
-      onTap: onTap,
-      borderRadius: borderRadius,
-      child: this,
-    );
+    return InkWell(onTap: onTap, borderRadius: borderRadius, child: this);
   }
 
   /// Wrap with GestureDetector
   Widget onPressed(VoidCallback onTap) {
-    return GestureDetector(
-      onTap: onTap,
-      child: this,
-    );
+    return GestureDetector(onTap: onTap, child: this);
   }
 
   /// Apply opacity
   Widget opacity(double value) => Opacity(opacity: value, child: this);
 
   /// Apply shadow
-  Widget shadow(
-      {double blur = 5.0, double spread = 1.0, Color color = Colors.black26}) {
+  Widget shadow({
+    double blur = 5.0,
+    double spread = 1.0,
+    Color color = Colors.black26,
+  }) {
     return Container(
       decoration: BoxDecoration(
         boxShadow: [
-          BoxShadow(
-            color: color,
-            blurRadius: blur,
-            spreadRadius: spread,
-          ),
+          BoxShadow(color: color, blurRadius: blur, spreadRadius: spread),
         ],
       ),
       child: this,
@@ -190,32 +183,31 @@ extension EaseXWidgetExtensions on Widget {
 /// 📝 EaseX Text Styling Extensions
 extension EaseXTextStyle on Text {
   Text bold() => Text(
-        data ?? '',
-        style:
-            (style ?? const TextStyle()).copyWith(fontWeight: FontWeight.bold),
-      );
+    data ?? '',
+    style: (style ?? const TextStyle()).copyWith(fontWeight: FontWeight.bold),
+  );
 
   Text italic() => Text(
-        data ?? '',
-        style:
-            (style ?? const TextStyle()).copyWith(fontStyle: FontStyle.italic),
-      );
+    data ?? '',
+    style: (style ?? const TextStyle()).copyWith(fontStyle: FontStyle.italic),
+  );
 
   Text underlined() => Text(
-        data ?? '',
-        style: (style ?? const TextStyle())
-            .copyWith(decoration: TextDecoration.underline),
-      );
+    data ?? '',
+    style: (style ?? const TextStyle()).copyWith(
+      decoration: TextDecoration.underline,
+    ),
+  );
 
   Text colored(Color color) => Text(
-        data ?? '',
-        style: (style ?? const TextStyle()).copyWith(color: color),
-      );
+    data ?? '',
+    style: (style ?? const TextStyle()).copyWith(color: color),
+  );
 
   Text size(double fontSize) => Text(
-        data ?? '',
-        style: (style ?? const TextStyle()).copyWith(fontSize: fontSize),
-      );
+    data ?? '',
+    style: (style ?? const TextStyle()).copyWith(fontSize: fontSize),
+  );
 }
 
 /// ⏰ Duration Extension

@@ -52,14 +52,15 @@ class EaseXMedia {
     int? maxSizeInBytes, // e.g., 10 * 1024 * 1024 (10MB)
   }) async {
     try {
-      final result = await FilePicker.pickFiles(
+      final pickedFile = await FilePicker.pickFile(
         type: FileType.custom,
         allowedExtensions: allowedExtensions,
         dialogTitle: dialogTitle,
       );
-      if (result == null) return null;
+      final path = pickedFile?.path;
+      if (path == null) return null;
 
-      final file = File(result.files.single.path!);
+      final file = File(path);
       if (maxSizeInBytes != null && await file.length() > maxSizeInBytes) {
         throw Exception('File exceeds size limit');
       }
@@ -77,11 +78,13 @@ class EaseXMedia {
     FileType fileType = FileType.image, // or FileType.any
   }) async {
     try {
-      final FilePickerResult? result = await FilePicker.pickFiles(
-        type: fileType,
-        allowMultiple: true,
-      );
-      return result?.files.map((file) => File(file.path!)).toList();
+      final pickedFiles = await FilePicker.pickFiles(type: fileType);
+      final files = pickedFiles
+          .map((file) => file.path)
+          .whereType<String>()
+          .map(File.new)
+          .toList();
+      return files.isEmpty ? null : files;
     } catch (e) {
       debugPrint('EaseXMedia (Multiple Files) Error: $e');
       return null;

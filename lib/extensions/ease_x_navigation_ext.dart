@@ -7,8 +7,10 @@ extension Navigation on BuildContext {
   }
 
   /// Navigate to a new screen and remove all previous screens from the stack.
-  Future<T?> pushAndRemoveUntil<T>(Widget page,
-      {bool Function(Route<dynamic>)? predicate}) {
+  Future<T?> pushAndRemoveUntil<T>(
+    Widget page, {
+    bool Function(Route<dynamic>)? predicate,
+  }) {
     return Navigator.of(this).pushAndRemoveUntil(
       MaterialPageRoute(builder: (_) => page),
       predicate ?? (route) => false,
@@ -17,10 +19,9 @@ extension Navigation on BuildContext {
 
   /// Replace the current screen with a new one.
   Future<T?> pushReplacement<T, R>(Widget page, {R? result}) {
-    return Navigator.of(this).pushReplacement(
-      MaterialPageRoute(builder: (_) => page),
-      result: result,
-    );
+    return Navigator.of(
+      this,
+    ).pushReplacement(MaterialPageRoute(builder: (_) => page), result: result);
   }
 
   /// Pop the current screen and return to the previous one.
@@ -44,18 +45,27 @@ extension Navigation on BuildContext {
   }
 
   /// Push a named route and remove all previous screens from the stack.
-  Future<T?> pushNamedAndRemoveUntil<T>(String routeName,
-      {bool Function(Route<dynamic>)? predicate, Object? arguments}) {
+  Future<T?> pushNamedAndRemoveUntil<T>(
+    String routeName, {
+    bool Function(Route<dynamic>)? predicate,
+    Object? arguments,
+  }) {
     return Navigator.of(this).pushNamedAndRemoveUntil(
-        routeName, predicate ?? (route) => false,
-        arguments: arguments);
+      routeName,
+      predicate ?? (route) => false,
+      arguments: arguments,
+    );
   }
 
   /// Replace the current screen with a named route.
-  Future<T?> pushReplacementNamed<T, R>(String routeName,
-      {R? result, Object? arguments}) {
-    return Navigator.of(this)
-        .pushReplacementNamed(routeName, arguments: arguments, result: result);
+  Future<T?> pushReplacementNamed<T, R>(
+    String routeName, {
+    R? result,
+    Object? arguments,
+  }) {
+    return Navigator.of(
+      this,
+    ).pushReplacementNamed(routeName, arguments: arguments, result: result);
   }
 
   /// Pop the current screen with a named route.

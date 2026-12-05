@@ -1,3 +1,22 @@
+## 2.2.0 - Dependency Modernization Release 🚀
+
+* **Updated all dependencies to latest stable versions**
+  * `file_picker` `^12.0.0-beta.7` → `^13.4.1`
+  * `fluttertoast` `^9.0.0` → `^10.0.3`
+  * `image_picker` `^1.2.3` → `^1.2.4`
+  * `mime` `^2.0.0` → `^2.1.0`
+  * `permission_handler` `^12.0.3` → `^13.0.2`
+  * `share_plus` `^13.2.0` → `^13.3.1`
+  * `shared_preferences` `^2.5.5` → `^2.5.6`
+  * `shimmer` `^3.0.0` → `^4.0.0`
+  * `url_launcher` `^6.3.2` → `^6.3.3`
+* **Migrated to `file_picker` 13 API** — `pickFile()`/`pickFiles()` now return `PlatformFile` directly; `FilePickerResult` and `allowMultiple` removed
+* **Migrated to `SharePlus.instance.share(ShareParams(...))`** — deprecated `Share.share`/`shareXFiles` APIs replaced
+* **Updated `Permission.calendar` → `Permission.calendarFullAccess`** (deprecated in permission_handler 11.1+)
+* **Fixed deprecations**: `withOpacity()` → `withValues()`, `Color.value` → `toARGB32()`
+* **Added `context.mounted` guards** for async gaps in permission flows
+* **Raised minimum requirements**: Flutter `>=3.44.0`, Dart `>=3.12.0`
+
 ## 2.0.1 - Patch Release 🐛
 
 * Update dependencies

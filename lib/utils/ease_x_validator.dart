@@ -12,8 +12,9 @@ class EaseXValidator {
     }
 
     // Enhanced email validation regex
-    final emailRegExp =
-        RegExp(r'^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$');
+    final emailRegExp = RegExp(
+      r'^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$',
+    );
 
     if (!emailRegExp.hasMatch(value)) {
       return 'Invalid email address.';
@@ -114,7 +115,8 @@ class EaseXValidator {
     }
 
     final urlRegExp = RegExp(
-        r'^https?:\/\/(www\.)?[-a-zA-Z0-9@:%._\+~#=]{1,256}\.[a-zA-Z0-9()]{1,6}\b([-a-zA-Z0-9()@:%_\+.~#?&//=]*)$');
+      r'^https?:\/\/(www\.)?[-a-zA-Z0-9@:%._\+~#=]{1,256}\.[a-zA-Z0-9()]{1,6}\b([-a-zA-Z0-9()@:%_\+.~#?&//=]*)$',
+    );
 
     if (!urlRegExp.hasMatch(value)) {
       return 'Invalid URL format.';
@@ -205,8 +207,11 @@ class EaseXValidator {
   }
 
   /// Validate username
-  static String? validateUsername(String? value,
-      {int minLength = 3, int maxLength = 20}) {
+  static String? validateUsername(
+    String? value, {
+    int minLength = 3,
+    int maxLength = 20,
+  }) {
     if (value == null || value.isEmpty) {
       return 'Username is required.';
     }
@@ -229,8 +234,10 @@ class EaseXValidator {
   }
 
   /// Validate postal code
-  static String? validatePostalCode(String? value,
-      {String countryCode = 'US'}) {
+  static String? validatePostalCode(
+    String? value, {
+    String countryCode = 'US',
+  }) {
     if (value == null || value.isEmpty) {
       return 'Postal code is required.';
     }
@@ -269,8 +276,9 @@ class EaseXValidator {
       return 'This field is required.';
     }
 
-    final numberRegExp =
-        allowDecimals ? RegExp(r'^-?\d*\.?\d+$') : RegExp(r'^-?\d+$');
+    final numberRegExp = allowDecimals
+        ? RegExp(r'^-?\d*\.?\d+$')
+        : RegExp(r'^-?\d+$');
 
     if (!numberRegExp.hasMatch(value)) {
       return 'Please enter a valid number.';

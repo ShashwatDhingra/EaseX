@@ -15,18 +15,23 @@ extension EaseXList<T> on List<T> {
   }
 
   /// Sorts a list based on a given property.
-  List<T> sortBy<R extends Comparable<R>>(R Function(T item) selector,
-      {bool ascending = true}) {
+  List<T> sortBy<R extends Comparable<R>>(
+    R Function(T item) selector, {
+    bool ascending = true,
+  }) {
     List<T> sortedList = List<T>.from(this);
-    sortedList.sort((a, b) => ascending
-        ? selector(a).compareTo(selector(b))
-        : selector(b).compareTo(selector(a)));
+    sortedList.sort(
+      (a, b) => ascending
+          ? selector(a).compareTo(selector(b))
+          : selector(b).compareTo(selector(a)),
+    );
     return sortedList;
   }
 
   /// Converts a list into a map using a key selector.
-  Map<K, T> toMap<K>(K Function(T item) keySelector) =>
-      {for (var item in this) keySelector(item): item};
+  Map<K, T> toMap<K>(K Function(T item) keySelector) => {
+    for (var item in this) keySelector(item): item,
+  };
 }
 
 // /// use case

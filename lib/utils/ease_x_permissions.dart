@@ -53,7 +53,7 @@ class EaseXPermissions {
 
   /// Request calendar permission
   static Future<bool> requestCalendarPermission() async {
-    final status = await Permission.calendar.request();
+    final status = await Permission.calendarFullAccess.request();
     return status.isGranted;
   }
 
@@ -103,7 +103,8 @@ class EaseXPermissions {
 
   /// Check if permission is permanently denied
   static Future<bool> isPermissionPermanentlyDenied(
-      Permission permission) async {
+    Permission permission,
+  ) async {
     final status = await permission.status;
     return status.isPermanentlyDenied;
   }
@@ -157,6 +158,8 @@ class EaseXPermissions {
     if (await isPermissionGranted(permission)) {
       return true;
     }
+
+    if (!context.mounted) return false;
 
     // Show rationale dialog
     final shouldRequest = await showDialog<bool>(
@@ -232,6 +235,8 @@ class EaseXPermissions {
       return true;
     }
 
+    if (!context.mounted) return false;
+
     // Show rationale if enabled
     if (showRationale) {
       final granted = await requestPermissionWithRationale(
@@ -249,13 +254,20 @@ class EaseXPermissions {
     }
 
     // Handle denied or permanently denied
-    if (await isPermissionPermanentlyDenied(permission)) {
+    if (!context.mounted) return false;
+
+    final permanentlyDenied = await isPermissionPermanentlyDenied(permission);
+    final denied = !permanentlyDenied && await isPermissionDenied(permission);
+
+    if (!context.mounted) return false;
+
+    if (permanentlyDenied) {
       await showPermissionDeniedDialog(
         context,
         title: title,
         message: permanentlyDeniedMessage,
       );
-    } else if (await isPermissionDenied(permission)) {
+    } else if (denied) {
       await showPermissionDeniedDialog(
         context,
         title: title,
@@ -275,7 +287,7 @@ class EaseXPermissions {
       Permission.photos,
       Permission.location,
       Permission.contacts,
-      Permission.calendar,
+      Permission.calendarFullAccess,
       Permission.phone,
       Permission.sms,
       Permission.notification,
@@ -293,7 +305,8 @@ class EaseXPermissions {
 
   /// Check if all required permissions are granted
   static Future<bool> areAllPermissionsGranted(
-      List<Permission> permissions) async {
+    List<Permission> permissions,
+  ) async {
     for (final permission in permissions) {
       if (!await isPermissionGranted(permission)) {
         return false;

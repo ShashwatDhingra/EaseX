@@ -110,7 +110,7 @@ class EaseXLoader {
       context: _navigatorKey.currentContext!,
       barrierDismissible: true,
       barrierLabel: "",
-      pageBuilder: (context, _, __) {
+      pageBuilder: (context, _, _) {
         _dialogContext = context;
         final isDarkMode = Theme.of(context).brightness == Brightness.dark;
 
@@ -124,23 +124,22 @@ class EaseXLoader {
                 duration: const Duration(milliseconds: 400),
                 curve: Curves.elasticOut, // iOS-style elastic effect
                 builder: (context, scale, child) {
-                  return Transform.scale(
-                    scale: scale,
-                    child: child,
-                  );
+                  return Transform.scale(scale: scale, child: child);
                 },
                 child: Container(
                   width: MediaQuery.of(context).size.width * 0.75,
-                  padding:
-                      const EdgeInsets.symmetric(vertical: 22, horizontal: 20),
+                  padding: const EdgeInsets.symmetric(
+                    vertical: 22,
+                    horizontal: 20,
+                  ),
                   decoration: BoxDecoration(
                     color: isDarkMode
-                        ? Colors.black.withOpacity(0.75)
-                        : Colors.white.withOpacity(0.92),
+                        ? Colors.black.withValues(alpha: 0.75)
+                        : Colors.white.withValues(alpha: 0.92),
                     borderRadius: BorderRadius.circular(16),
                     boxShadow: [
                       BoxShadow(
-                        color: Colors.black.withOpacity(0.12),
+                        color: Colors.black.withValues(alpha: 0.12),
                         blurRadius: 12,
                         spreadRadius: 2,
                       ),
@@ -173,13 +172,15 @@ class EaseXLoader {
                         onTap: dismissAlert,
                         child: Container(
                           padding: const EdgeInsets.symmetric(
-                              vertical: 12, horizontal: 30),
+                            vertical: 12,
+                            horizontal: 30,
+                          ),
                           decoration: BoxDecoration(
                             color: color,
                             borderRadius: BorderRadius.circular(10),
                             boxShadow: [
                               BoxShadow(
-                                color: color.withOpacity(0.4),
+                                color: color.withValues(alpha: 0.4),
                                 blurRadius: 6,
                                 spreadRadius: 1,
                               ),
